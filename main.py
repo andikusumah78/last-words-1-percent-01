@@ -10,6 +10,11 @@ import os
 
 ENTRY = "Goodbye. I die as I lived: face-down on a wireless charger that was never plugged in."
 
+# The sealed gate accepts 1 to 200 UTF-8 characters, not only white space.
+# Fail loudly here rather than shipping an entry the gate would refuse.
+if not (1 <= len(ENTRY) <= 200 and ENTRY.strip()):
+    raise ValueError("entry must be 1-200 non-blank characters")
+
 
 def main():
     out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
